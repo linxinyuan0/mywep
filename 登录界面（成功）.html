@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录界面</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background: url("datu.jpg") no-repeat center center fixed;
+            background-size: cover;
+            transition: background 0.5s ease;
+            position: relative;
+        }
+
+        .login-box {
+            width: 400px;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+            box-sizing: border-box;
+            background-color: var(--box-normal-bg, rgba(255, 255, 255, 0.3));
+            transition: all 0.3s ease;
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .login-box:hover {
+            transform: translate(-50%, -50%) scale(1.03);
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.5);
+            background-color: var(--box-hover-bg, rgba(110, 138, 138, 0.8));
+        }
+
+        .login-box h2 {
+            margin: 0 0 30px;
+            text-align: center;
+            color: var(--title-color, #B7D5DF);
+            font-size: 40px;
+            transition: color 0.3s ease;
+        }
+
+        .login-box .input-item {
+            width: 100%;
+            height: 45px;
+            margin: 15px 0;
+            padding: 0 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box;
+            background: rgba(225, 225, 225, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .login-box .input-item:focus {
+            outline: none;
+            border-color: #000;
+            background: rgba(225, 225, 225, 0.8);
+        }
+
+        .login-box .login-btn {
+            width: 100%;
+            height: 45px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+            background-color: var(--btn-normal-bg, #B7D5DF);
+            color: #6E8A8A;
+            transition: background 0.3s ease;
+        }
+
+        .login-box .login-btn:hover {
+            background-color: var(--btn-hover-bg, #9AB8C0);
+        }
+    </style>
+</head>
+<body>
+    <div class="login-box">
+        <h2>user login</h2>
+        <input type="text" class="input-item" placeholder="username">
+        <input type="password" class="input-item" placeholder="password">
+        <button class="login-btn">logining</button>
+    </div>
+
+    <script>
+        const themeConfigs = [
+            {
+                bgImg: "datu.jpg",
+                boxNormalBg: "rgba(255, 255, 255, 0.3)",
+                boxHoverBg: "rgba(110, 138, 138, 0.5)",
+                titleColor: "rgba(183, 213, 223, 1)",
+                btnNormalBg: "rgba(183, 213, 223, 1)",
+                btnHoverBg: "rgba(150, 185, 195, 1)"
+            },
+            {
+                bgImg: "图二.jpg",
+                boxNormalBg: "rgba(255, 255, 255, 0.3)",
+                boxHoverBg: "rgba(217, 142, 113, 0.5)",
+                titleColor: "rgba(253, 248, 230, 1)",
+                btnNormalBg: "rgba(253, 248, 230, 1)",
+                btnHoverBg: "rgba(220, 210, 180, 1)"
+            },
+            {
+                bgImg: "图三.jpg",
+                boxNormalBg: "rgba(255, 255, 255, 0.3)",
+                boxHoverBg: "rgba(217, 142, 113, 0.5)",
+                titleColor: "rgba(253, 248, 230, 1)",
+                btnNormalBg: "rgba(253, 248, 230, 1)",
+                btnHoverBg: "#894738"
+            },
+        ];
+
+        let currentTheme = 0;
+        const body = document.body;
+        const root = document.documentElement;
+
+        function updateTheme(index) {
+            const theme = themeConfigs[index];
+            body.style.backgroundImage = `url(${theme.bgImg})`;
+            root.style.setProperty('--box-normal-bg', theme.boxNormalBg);
+            root.style.setProperty('--box-hover-bg', theme.boxHoverBg);
+            root.style.setProperty('--title-color', theme.titleColor);
+            root.style.setProperty('--btn-normal-bg', theme.btnNormalBg);
+            root.style.setProperty('--btn-hover-bg', theme.btnHoverBg);
+        }
+
+        setInterval(() => {
+            currentTheme = (currentTheme + 1) % themeConfigs.length;
+            updateTheme(currentTheme);
+        }, 5000);
+
+        updateTheme(currentTheme);
+    </script>
+</body>
+</html>
